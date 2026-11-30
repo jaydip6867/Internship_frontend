@@ -198,10 +198,16 @@ const GoogleFormView = ({ onSuccess, isEmbedded = false }) => {
           <span>Student Application & Inquiry Form</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Live Project Internship Application
+          {/* Live Project Internship Application */}
+          Creative Web Infotech – Internship Registration 2026
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-          Welcome to the official internship application portal. Please fill in your accurate personal, college, and domain details below. Once submitted, your inquiry will be instantly recorded and our counseling desk will reach out to you.
+          {/* Welcome to the official internship application portal. Please fill in your accurate personal, college, and domain details below. Once submitted, your inquiry will be instantly recorded and our counseling desk will reach out to you. */}
+          Exclusive Internship Opportunities for BCA, B.Sc. IT & B.Tech Students!
+          <br/>
+          Are you ready to take the first step toward your professional IT career?
+          <br/>
+          Creative Web Infotech offers FREE & PAID Internship Programs designed to help students gain practical knowledge, hands-on experience, real-world project exposure, and industry-relevant skills.
         </p>
 
         <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-rose-600 font-medium">
