@@ -55,6 +55,9 @@ const NewLeads = ({
   const [leadForConvert, setLeadForConvert] = useState(null);
   const [isConvertModalOpen, setIsConvertModalOpen] = useState(false);
 
+  // Lead summary stats from server
+  const [leadStats, setLeadStats] = useState({ totalAll: 0, pendingCount: 0, convertedCount: 0 });
+
   // Google Form Webhook Integration State
   const [syncStatus, setSyncStatus] = useState({ syncActive: false, lastPing: null });
   const [isIntegrationModalOpen, setIsIntegrationModalOpen] = useState(false);
@@ -93,14 +96,20 @@ const NewLeads = ({
   const fetchLeads = async () => {
     try {
       setLoading(true);
-      const params = {};
+      const params = { excludeConverted: 'true' };
       if (search) params.search = search;
       if (selectedStatus !== 'All') params.status = selectedStatus;
       if (selectedDomain !== 'All') params.domain = selectedDomain;
 
       const res = await axiosClient.get('/leads', { params });
       if (res.data.success) {
-        setLeads(res.data.leads || []);
+        const pendingLeads = (res.data.leads || []).filter(
+          (l) => !l.isConvertedToInquiry && l.status !== 'Converted to Inquiry'
+        );
+        setLeads(pendingLeads);
+        if (res.data.stats) {
+          setLeadStats(res.data.stats);
+        }
       }
     } catch (err) {
       console.error('Fetch leads error:', err);
@@ -151,9 +160,9 @@ const NewLeads = ({
   };
 
   // Stats
-  const totalLeads = leads.length;
-  const newLeadsCount = leads.filter((l) => l.status === 'New Lead' || !l.isConvertedToInquiry).length;
-  const convertedToInquiryCount = leads.filter((l) => l.isConvertedToInquiry || l.status === 'Converted to Inquiry').length;
+  const totalLeads = leadStats.totalAll || leads.length;
+  const newLeadsCount = leads.length;
+  const convertedToInquiryCount = leadStats.convertedCount || 0;
 
   // Filtered domains
   const availableDomains = Array.from(
@@ -295,7 +304,7 @@ const NewLeads = ({
           }`}
         >
           <Users className="w-4 h-4" />
-          <span>Received Leads ({totalLeads})</span>
+          <span>Received Leads ({newLeadsCount})</span>
         </button>
 
         <button
@@ -376,9 +385,8 @@ const NewLeads = ({
                 onChange={(e) => setSelectedStatus(e.target.value)}
                 className="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
               >
-                <option value="All">All Leads</option>
-                <option value="New Lead">Pending Review</option>
-                <option value="Converted to Inquiry">Converted to Inquiry</option>
+                <option value="All">All Pending Leads</option>
+                <option value="New Lead">New Lead</option>
                 <option value="Rejected">Rejected</option>
               </select>
 

@@ -31,7 +31,7 @@ const Dashboard = ({ onOpenAddInquiry, onOpenInquiryDetails, onOpenFollowup, onO
       const [statsRes, todayDueRes, leadsRes] = await Promise.all([
         axiosClient.get('/inquiries/stats'),
         axiosClient.get('/inquiries/today-due'),
-        axiosClient.get('/leads').catch(() => ({ data: { count: 0, leads: [] } })),
+        axiosClient.get('/leads', { params: { excludeConverted: 'true' } }).catch(() => ({ data: { count: 0, leads: [] } })),
       ]);
 
       if (statsRes.data.success) {
@@ -40,7 +40,12 @@ const Dashboard = ({ onOpenAddInquiry, onOpenInquiryDetails, onOpenFollowup, onO
       if (todayDueRes.data.success) {
         setTodayDueList(todayDueRes.data.inquiries);
       }
-      if (leadsRes?.data?.leads) {
+      if (leadsRes?.data?.stats) {
+        setLeadCounts({
+          total: leadsRes.data.stats.totalAll || 0,
+          pending: leadsRes.data.stats.pendingCount ?? (leadsRes.data.leads?.length || 0),
+        });
+      } else if (leadsRes?.data?.leads) {
         const all = leadsRes.data.leads;
         const pending = all.filter((l) => !l.isConvertedToInquiry).length;
         setLeadCounts({ total: all.length, pending });
@@ -177,7 +182,7 @@ const Dashboard = ({ onOpenAddInquiry, onOpenInquiryDetails, onOpenFollowup, onO
                 )}
               </p>
               <h3 className="text-3xl font-black text-purple-700 mt-1 group-hover:scale-105 transition-transform">
-                {leadCounts.total}
+                {leadCounts.pending}
               </h3>
             </div>
             <div className="w-12 h-12 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-600/30 group-hover:rotate-6 transition-transform">
