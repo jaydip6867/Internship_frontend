@@ -8,6 +8,7 @@ import Inquiries from './pages/Inquiries';
 import Admissions from './pages/Admissions';
 import TodayFollowups from './pages/TodayFollowups';
 import NewLeads from './pages/NewLeads';
+import NotInterested from './pages/NotInterested';
 import PublicLeadForm from './pages/PublicLeadForm';
 
 import InquiryModal from './components/InquiryModal';
@@ -135,6 +136,30 @@ const ProtectedLayout = () => {
                 <Inquiries
                   key={`inq-${refreshKey}`}
                   onOpenAddInquiry={openAddInquiry}
+                  onOpenEditInquiry={openEditInquiry}
+                  onOpenFollowup={openFollowup}
+                  onOpenConvert={openConvert}
+                  onOpenDetails={openInquiryDetails}
+                />
+              }
+            />
+            <Route
+              path="/not-interested"
+              element={
+                <NotInterested
+                  key={`not-int-${refreshKey}`}
+                  onOpenEditInquiry={openEditInquiry}
+                  onOpenFollowup={openFollowup}
+                  onOpenConvert={openConvert}
+                  onOpenDetails={openInquiryDetails}
+                />
+              }
+            />
+            <Route
+              path="/not_interested"
+              element={
+                <NotInterested
+                  key={`not-int-under-${refreshKey}`}
                   onOpenEditInquiry={openEditInquiry}
                   onOpenFollowup={openFollowup}
                   onOpenConvert={openConvert}

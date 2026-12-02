@@ -49,14 +49,17 @@ const Inquiries = ({
   const fetchInquiries = async () => {
     try {
       setLoading(true);
-      const params = {};
+      const params = { excludeClosed: 'true' };
       if (search) params.search = search;
       if (selectedStatus !== 'All') params.status = selectedStatus;
       if (selectedDomain !== 'All') params.domain = selectedDomain;
 
       const res = await axiosClient.get('/inquiries', { params });
       if (res.data.success) {
-        setInquiries(res.data.inquiries);
+        const activeInquiries = (res.data.inquiries || []).filter(
+          (inq) => !inq.isConverted && inq.status !== 'Converted to Admission' && inq.status !== 'Not Interested'
+        );
+        setInquiries(activeInquiries);
       }
     } catch (err) {
       console.error('Fetch inquiries error:', err);
@@ -236,8 +239,6 @@ const Inquiries = ({
             <option value="New">New</option>
             <option value="Interested">Interested</option>
             <option value="Follow-up">Follow-up</option>
-            <option value="Converted to Admission">Converted to Admission</option>
-            <option value="Not Interested">Not Interested</option>
             <option value="Cancelled">Cancelled</option>
           </select>
 

@@ -11,7 +11,8 @@ import {
   X,
   Database,
   PhoneCall,
-  Sparkles
+  Sparkles,
+  UserX
 } from 'lucide-react';
 
 const Navbar = ({ onOpenAddInquiry }) => {
@@ -23,6 +24,7 @@ const Navbar = ({ onOpenAddInquiry }) => {
     { to: '/new-leads', label: 'New Leads', icon: Sparkles, highlight: true },
     { to: '/today-followups', label: "Today's Follow-ups", icon: PhoneCall },
     { to: '/inquiries', label: 'Inquiries', icon: Users },
+    { to: '/not-interested', label: 'Not Interested', icon: UserX },
     { to: '/admissions', label: 'Admissions', icon: GraduationCap },
   ];
 
@@ -49,7 +51,7 @@ const Navbar = ({ onOpenAddInquiry }) => {
             </NavLink>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center space-x-1.5">
+            <nav className="hidden md:flex items-center space-x-1">
               {navLinks.map((link) => {
                 const Icon = link.icon;
                 return (
@@ -58,14 +60,14 @@ const Navbar = ({ onOpenAddInquiry }) => {
                     to={link.to}
                     end={link.to === '/'}
                     className={({ isActive }) =>
-                      `flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                      `flex items-center space-x-1.5 px-2.5 lg:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
                         isActive
                           ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/40'
                           : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
                       }`
                     }
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4 shrink-0" />
                     <span>{link.label}</span>
                   </NavLink>
                 );
